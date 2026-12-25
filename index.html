@@ -4,77 +4,160 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>E-CAD AI 智能电气 CAD 辅助设计系统</title>
-
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;background:#f1f5fb;color:#1e293b}
+header{background:#102b50;color:white;padding:22px 5%}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0;color:#b9d5f5}
+nav{background:#183b66;padding:13px 5%;display:flex;flex-wrap:wrap;gap:22px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+.welcome{background:linear-gradient(120deg,#164b82,#1675b9);color:white;border-radius:14px;padding:30px;margin-bottom:25px}
+.welcome h2{font-size:27px;margin-top:0}
+.welcome p{line-height:1.8}
+.section-title{font-size:21px;margin:28px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border-radius:12px;padding:22px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.card h3{margin-top:5px;color:#174b80}
+.card p{color:#64748b;line-height:1.7;font-size:14px}
+.icon{font-size:32px}
+button{background:#1768ad;color:white;border:none;padding:11px 18px;border-radius:7px;cursor:pointer;font-size:14px}
+button:hover{background:#104d83}
+.ai-box{background:white;padding:22px;border-radius:12px;margin-top:25px}
+.ai-box textarea{width:100%;height:100px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;resize:vertical}
+.ai-box button{margin-top:12px}
+.notice{background:#fff7df;color:#825b00;padding:12px;border-radius:8px;font-size:13px;margin-top:15px}
+footer{background:#102b50;color:#b9d5f5;text-align:center;padding:22px;margin-top:40px;font-size:13px}
+@media(max-width:600px){
+header h1{font-size:21px}
+.welcome{padding:22px}
+.welcome h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ E-CAD AI</h1>
+<p>智能电气 CAD 辅助设计系统</p>
+</header>
+
+<nav>
+<a href="#home">首页</a>
+<a href="#functions">智能功能</a>
+<a href="#assistant">AI 助手</a>
+<a href="#projects">项目管理</a>
+</nav>
+
+<div class="container">
+
+<section class="welcome" id="home">
+<h2>让电气设计更加智能、高效</h2>
+<p>
+E-CAD AI 是面向电气工程设计的智能辅助平台，
+致力于将人工智能技术与 CAD 设计工作相结合，
+提高电气设计效率，降低重复劳动。
+</p>
+<button onclick="showMessage('欢迎使用 E-CAD AI！')">开始使用</button>
+</section>
+
+<h2 class="section-title" id="functions">智能功能中心</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🔍</div>
+<h3>智能识图</h3>
+<p>为电气图纸识别、信息提取和图纸理解提供智能辅助。</p>
+<button onclick="showMessage('智能识图模块正在开发中')">进入模块</button>
+</div>
+
+<div class="card">
+<div class="icon">✏️</div>
+<h3>辅助绘图</h3>
+<p>为电气 CAD 绘图提供智能辅助和设计建议。</p>
+<button onclick="showMessage('辅助绘图模块正在开发中')">进入模块</button>
+</div>
+
+<div class="card">
+<div class="icon">📐</div>
+<h3>智能标注</h3>
+<p>辅助完成尺寸、文字及电气设计信息标注。</p>
+<button onclick="showMessage('智能标注模块正在开发中')">进入模块</button>
+</div>
+
+<div class="card">
+<div class="icon">🛡️</div>
+<h3>图纸审查</h3>
+<p>辅助检查电气图纸中的设计问题和潜在错误。</p>
+<button onclick="showMessage('图纸审查模块正在开发中')">进入模块</button>
+</div>
+
+<div class="card">
+<div class="icon">🔧</div>
+<h3>智能修改</h3>
+<p>规划通过 AI 指令辅助修改 CAD 图纸。</p>
+<button onclick="showMessage('智能修改模块正在开发中')">进入模块</button>
+</div>
+
+<div class="card">
+<div class="icon">📁</div>
+<h3>项目管理</h3>
+<p>集中管理电气设计项目、图纸及相关资料。</p>
+<button onclick="showMessage('项目管理模块正在开发中')">进入模块</button>
+</div>
+
+</div>
+<section class="ai-box" id="assistant">
+<h2>🤖 E-CAD AI 智能助手</h2>
+<p>请输入你的电气设计需求：</p>
+
+<textarea id="question" placeholder="例如：帮我检查这份低压配电系统图……"></textarea>
+
+<button onclick="askAI()">发送需求</button>
+
+<div class="notice">
+当前为系统原型界面，AI 智能服务尚未接入。
+后续将逐步开发真正的 AI 分析和 CAD 协同功能。
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">项目管理中心</h2>
+
+<div class="card">
+<div class="icon">📂</div>
+<h3>我的设计项目</h3>
+<p>这里将用于管理个人电气 CAD 设计项目。</p>
+<button onclick="showMessage('项目管理功能正在开发中')">查看项目</button>
+</div>
+</section>
+
+</div>
+
+<footer>
+E-CAD AI 智能电气 CAD 辅助设计系统
+<br><br>
+版本 V0.1 | 系统原型
+</footer>
+
+<script>
+function showMessage(message) {
+alert(message);
 }
 
-body {
-    margin: 0;
-    font-family: Arial, "Microsoft YaHei", sans-serif;
-    background: #f1f5fb;
-    color: #1e293b;
+function askAI() {
+const question = document.getElementById("question").value;
+
+if (!question.trim()) {
+alert("请先输入你的设计需求！");
+return;
 }
 
-header {
-    background: #102b50;
-    color: white;
-    padding: 22px 5%;
+alert("已收到你的需求！AI 服务接口尚未接入，后续版本将实现真正的智能分析功能。");
 }
+</script>
 
-header h1 {
-    margin: 0;
-    font-size: 25px;
-}
-
-header p {
-    margin-bottom: 0;
-    color: #b9d5f5;
-}
-
-nav {
-    background: #183b66;
-    padding: 13px 5%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 25px 18px;
-}
-
-.welcome {
-    background: linear-gradient(120deg,#164b82,#1675b9);
-    color: white;
-    border-radius: 14px;
-    padding: 30px;
-    margin-bottom: 25px;
-}
-
-.welcome h2 {
-    font-size: 27px;
-    margin-top: 0;
-}
-
-.welcome p {
-    line-height: 1.8;
-}
-
-.section-title {
-    font-size: 21px;
-    margin: 28px 0 16px;
-}
-
-.grid {
-    display: grid;
-    grid-template
+</body>
+</html>
